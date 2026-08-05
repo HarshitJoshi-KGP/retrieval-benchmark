@@ -1,0 +1,44 @@
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Architecture}
+
+The framework follows a staged pipeline:
+
+\begin{quote}
+Dataset $\rightarrow$ Preprocessing $\rightarrow$ Embedder $\rightarrow$ Index $\rightarrow$ Retriever $\rightarrow$ Fusion $\rightarrow$ Evaluation $\rightarrow$ Tracking
+\end{quote}
+
+Each stage is defined by a protocol and populated via registries, enabling extension without modifying the runner.
+
+\subsection{Sparse Retrieval}
+
+We implement BM25Okapi with Lucene-style IDF smoothing.
+A pure-Python backend supports offline and small-scale experiments; Pyserini/Lucene is available as an optional backend for large-scale fidelity.
+
+\subsection{Dense Retrieval}
+
+Documents and queries are embedded with SentenceTransformers models (BGE, E5, MiniLM).
+Embeddings are cached with content-addressable keys.
+Indexes include exact (FAISS Flat / NumPy) and approximate (IVF, HNSW) variants.
+Query and document prefixes are applied per model specification (critical for E5).
+
+\subsection{Hybrid Retrieval}
+
+Component retrievers produce ranked lists that are fused via:
+\begin{itemize}
+    \item \textbf{RRF:} $\mathrm{score}(d)=\sum_i 1/(k+\mathrm{rank}_i(d))$
+    \item \textbf{Weighted:} min-max normalized scores with explicit weights
+    \item \textbf{Linear:} $\alpha\cdot s_{\mathrm{sparse}}+(1-\alpha)\cdot s_{\mathrm{dense}}$
+\end{itemize}
+
+\subsection{Evaluation}
+
+IR metrics: Recall@K, Precision@K, MRR, MAP, nDCG@K, Hit Rate@K.
+Systems metrics: latency mean/P50/P95/P99, QPS, peak memory, index size, build and embedding time.
+Statistical analysis: bootstrap confidence intervals, paired t-tests, Wilcoxon signed-rank tests.
+
+\subsection{Experiment Tracking}
+
+Every run records experiment ID, config hash, git SHA/branch, Python/Torch/FAISS/CUDA versions, CPU/GPU/RAM, seed, wall time, and artifact paths.
+Artifacts are stored under a versioned directory layout with metadata sidecars.

@@ -1,0 +1,19 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Classical and neural IR.}
+BM25~\citep{robertson2009probabilistic} remains a strong sparse baseline.
+Dense retrieval with bi-encoders~\citep{karpukhin2020dpr,xiong2021ance} and models such as E5~\citep{wang2022e5} and BGE~\citep{xiao2023bge} have become standard.
+Hybrid methods combining lexical and dense signals via reciprocal rank fusion~\citep{cormack2009rrf} or score interpolation are widely used in practice.
+
+\paragraph{Benchmarks.}
+BEIR~\citep{thakur2021beir} provides heterogeneous zero-shot evaluation datasets.
+MS MARCO~\citep{bajaj2016msmarco} remains a primary training and evaluation resource.
+Most leaderboard evaluations focus on quality metrics at a fixed corpus size and do not report systems measurements.
+
+\paragraph{Systems and ANN.}
+FAISS~\citep{johnson2019faiss} provides exact and approximate nearest-neighbor indexes (Flat, IVF, HNSW, PQ).
+Prior systems work studies ANN recall--latency trade-offs but often omits end-to-end IR metrics on standard qrels.
+
+\paragraph{Positioning.}
+Our work sits at the intersection: we evaluate standard IR methods on standard datasets while measuring systems cost under explicit corpus scaling, with experiment tracking suitable for both research publication and production decision-making.

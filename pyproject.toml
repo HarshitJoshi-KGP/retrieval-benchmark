@@ -1,0 +1,122 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retrieval-benchmark"
+version = "0.1.0"
+description = "Retrieval System Benchmarking & Scaling Study - Research-grade IR benchmarking framework"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Retrieval Benchmark Contributors"}
+]
+keywords = [
+    "information-retrieval",
+    "benchmarking",
+    "dense-retrieval",
+    "sparse-retrieval",
+    "hybrid-retrieval",
+    "faiss",
+    "beir",
+    "evaluation"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Indexing",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "structlog>=24.0",
+    "rich>=13.0",
+    "tqdm>=4.66",
+    "psutil>=5.9",
+    "typer>=0.12",
+    "omegaconf>=2.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/HarshitJoshi-KGP/retrieval-benchmark"
+Repository = "https://github.com/HarshitJoshi-KGP/retrieval-benchmark"
+Issues = "https://github.com/HarshitJoshi-KGP/retrieval-benchmark/issues"
+Changelog = "https://github.com/HarshitJoshi-KGP/retrieval-benchmark/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dense = [
+    "torch>=2.1",
+    "sentence-transformers>=3.0",
+    "faiss-cpu>=1.8",
+]
+sparse = [
+    "pyserini>=0.25",
+]
+api = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+]
+analysis = [
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "scipy>=1.11",
+    "statsmodels>=0.14",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "ruff>=0.3",
+    "mypy>=1.8",
+    "pre-commit>=3.6",
+]
+streamlit = [
+    "streamlit>=1.35",
+]
+all = [
+    "retrieval-benchmark[dense,sparse,api,analysis,dev,streamlit]",
+]
+
+[project.scripts]
+retrieval-benchmark = "retrieval_benchmark.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["retrieval_benchmark"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "\\.\\.\\.",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true

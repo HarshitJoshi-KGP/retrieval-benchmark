@@ -1,0 +1,4 @@
+name: bm25
+backend: python   # python | pyserini
+k1: 1.2
+b: 0.75

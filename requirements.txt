@@ -1,0 +1,23 @@
+# Pinned-ish deps for Streamlit Community Cloud, which installs from this
+# file by default rather than pyproject.toml. Mirrors the [project.dependencies]
+# in pyproject.toml plus streamlit itself. Keep the two in sync when either
+# changes. Only what app_streamlit.py needs at import time -- the [dense],
+# [sparse], [api], and [analysis] extras are not required to run the
+# dashboard (it uses the offline mock embedder + numpy index by default).
+
+numpy>=1.24
+pandas>=2.0
+pyyaml>=6.0
+pydantic>=2.0
+pydantic-settings>=2.0
+structlog>=24.0
+rich>=13.0
+tqdm>=4.66
+psutil>=5.9
+typer>=0.12
+omegaconf>=2.3
+streamlit>=1.35
+
+# This repo itself, installed in editable mode so `retrieval_benchmark` is
+# importable by app_streamlit.py.
+-e .

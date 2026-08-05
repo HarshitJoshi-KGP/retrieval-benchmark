@@ -1,0 +1,38 @@
+\section{Results}
+\label{sec:results}
+
+\textit{This section is populated by running the benchmark suite and inserting generated tables and figures from \texttt{artifacts/reports/}.}
+
+\subsection{Quality vs.\ Corpus Size}
+
+Figure~\ref{fig:recall_vs_size} (generated) shows Recall@10 as a function of corpus size for BM25, dense, and hybrid configurations.
+We expect lexical methods to degrade more slowly on highly term-specific datasets, while dense methods may maintain semantic matches at the cost of increased ANN difficulty.
+
+\subsection{Latency and Throughput}
+
+P50/P95 latency and QPS versus corpus size characterize systems cost.
+Exact indexes scale linearly in corpus size for search; HNSW/IVF trade recall for sublinear search time.
+
+\subsection{Hybrid Gain}
+
+We define hybrid gain as the improvement of the best hybrid configuration over the best single method at each corpus size.
+Positive gain indicates complementary signal between sparse and dense rankings.
+
+\subsection{Statistical Significance}
+
+Paired tests on per-query metric vectors assess whether observed differences are significant at $\alpha=0.05$, with bootstrap 95\% confidence intervals on aggregate scores.
+
+\begin{table}[t]
+\centering
+\caption{Placeholder results table. Replace with CSV-exported metrics.}
+\label{tab:main_results}
+\begin{tabular}{llrrrr}
+\toprule
+Retriever & Corpus & Recall@10 & MRR & P50 (ms) & QPS \\
+\midrule
+BM25 & 1K & -- & -- & -- & -- \\
+Dense & 1K & -- & -- & -- & -- \\
+Hybrid-RRF & 1K & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
