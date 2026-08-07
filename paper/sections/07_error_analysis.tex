@@ -1,0 +1,13 @@
+\section{Error Analysis}
+\label{sec:error}
+
+We recommend qualitative inspection along several axes (supported by the framework's per-query metric breakdowns):
+
+\begin{itemize}
+    \item \textbf{Vocabulary mismatch:} queries where BM25 fails but dense succeeds (synonyms, paraphrases).
+    \item \textbf{Semantic drift:} dense retrieves topically related but non-relevant documents.
+    \item \textbf{Fusion failures:} cases where hybrid ranks below both components (score-scale issues or harmful complementary noise).
+    \item \textbf{Subsampling artifacts:} queries whose relevant documents were retained but hard negatives changed the ranking landscape.
+\end{itemize}
+
+Automated failure mining---queries with the largest metric gap between methods---is a planned analysis module extension.

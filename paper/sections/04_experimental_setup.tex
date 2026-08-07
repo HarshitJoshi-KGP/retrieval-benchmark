@@ -1,0 +1,24 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Datasets.}
+Primary evaluation uses BEIR datasets (SciFact, FiQA, NFCorpus, TREC-COVID, and others) with automatic download when available.
+Corpus subsampling preserves all qrel documents and fills the remaining budget with a seeded random sample; queries left without relevant documents are dropped.
+
+\paragraph{Models.}
+Dense models: \texttt{BAAI/bge-small-en-v1.5}, \texttt{BAAI/bge-base-en-v1.5}, \texttt{intfloat/e5-base-v2}, \texttt{all-MiniLM-L6-v2}.
+
+\paragraph{Indexes.}
+FAISS Flat (exact), IVF, HNSW; NumPy exact fallback for offline environments.
+
+\paragraph{Corpus sizes.}
+\{1K, 10K, 50K, 100K\} with optional 250K/500K.
+
+\paragraph{Metrics.}
+Recall@\{1,5,10,100\}, Precision@10, MRR, MAP, nDCG@10, Hit Rate; plus systems metrics listed in Section~\ref{sec:method}.
+
+\paragraph{Hardware.}
+All runs record the machine profile. Comparative claims should be interpreted relative to the recorded hardware snapshot.
+
+\paragraph{Reproducibility.}
+Fixed global seeds; configuration-driven sweeps; Docker image; pinned dependencies via \texttt{pyproject.toml}.

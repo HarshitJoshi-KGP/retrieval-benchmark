@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../artifacts:/app/artifacts
+    environment:
+      - LOG_LEVEL=INFO
+    command: ["retrieval-benchmark", "serve", "--host", "0.0.0.0", "--port", "8000"]

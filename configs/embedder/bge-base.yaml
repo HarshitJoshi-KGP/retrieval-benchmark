@@ -1,0 +1,9 @@
+name: bge-base-en-v1.5
+model_name: BAAI/bge-base-en-v1.5
+dimension: 768
+normalize: true
+batch_size: 32
+pooling: cls
+query_prefix: ""
+document_prefix: ""
+max_length: 512

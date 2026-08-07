@@ -1,0 +1,11 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+    \item \textbf{Corpus scale:} Experiments in this paper focus on up to 100K documents; industrial corpora are often larger.
+    \item \textbf{ANN tuning:} IVF/HNSW hyperparameters are not exhaustively swept; results reflect reasonable defaults.
+    \item \textbf{Languages:} Evaluation is English-centric (BEIR).
+    \item \textbf{Training:} We evaluate off-the-shelf models; domain-adaptive fine-tuning is out of scope.
+    \item \textbf{Hardware variance:} Absolute latency numbers are machine-dependent; relative comparisons on the same snapshot are more reliable.
+    \item \textbf{Pyserini path:} Full Lucene index building is optional; pure-Python BM25 is used for portability in default configs.
+\end{itemize}

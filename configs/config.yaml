@@ -1,0 +1,35 @@
+# Root configuration for Retrieval System Benchmarking & Scaling Study
+# Compose with more specific configs under configs/{dataset,embedder,...}
+
+defaults:
+  - dataset: scifact
+  - embedder: bge-small
+  - index: faiss_flat
+  - retriever: dense
+  - fusion: null
+  - metric: standard
+  - _self_
+
+experiment:
+  seed: 42
+  artifacts_root: artifacts
+  output_dir: results
+
+runtime:
+  device: cpu          # cpu | cuda
+  num_workers: 4
+  batch_size: 32
+  log_level: INFO
+  json_logs: false
+
+# Corpus sizes for scaling study
+corpus_sizes:
+  - 1000
+  - 10000
+  # - 50000
+  # - 100000
+
+# Top-k values to evaluate
+top_k:
+  - 10
+  - 100

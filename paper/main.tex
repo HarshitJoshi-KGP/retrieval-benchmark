@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\title{Retrieval System Benchmarking \& Scaling Study:\\
+Comparing Sparse, Dense, and Hybrid Methods Across Corpus Scales}
+
+\author{Anonymous Author(s)\\
+Affiliation}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a research-grade benchmarking framework for comparing sparse (BM25), dense (bi-encoder), and hybrid retrieval methods under controlled scaling of corpus size.
+Unlike ad-hoc RAG demos, our system measures retrieval quality (Recall@K, MRR, MAP, nDCG, Hit Rate), system performance (latency percentiles, throughput, memory, index build time), and statistical significance across corpus sizes from 1K to 100K+ documents.
+We support multiple embedding models, FAISS index variants (Flat, IVF, HNSW), and fusion strategies (RRF, weighted scores, linear interpolation).
+All experiments are configuration-driven, fully tracked (config hash, git SHA, hardware snapshot), and reproducible.
+We report scaling trends, hybrid gains, and latency--quality trade-offs that inform both academic evaluation and production search infrastructure design.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methodology}
+\input{sections/04_experimental_setup}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_error_analysis}
+\input{sections/08_limitations}
+\input{sections/09_future_work}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

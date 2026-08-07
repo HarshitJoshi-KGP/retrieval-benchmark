@@ -1,0 +1,21 @@
+\section{Introduction}
+\label{sec:intro}
+
+Information retrieval (IR) systems form the backbone of search engines, question answering, and retrieval-augmented generation (RAG).
+Recent years have seen a rapid shift from classical lexical methods (e.g., BM25) to dense bi-encoders and hybrid combinations.
+Despite this progress, rigorous, reproducible comparisons that jointly evaluate \emph{quality} and \emph{systems} metrics under controlled corpus scaling remain scarce.
+
+Most existing evaluations either (i) report quality metrics on a fixed corpus without latency or memory analysis, or (ii) present systems benchmarks without standard IR metrics and statistical tests.
+Production teams need both: they must know not only which method ranks better, but how quality, latency, throughput, and memory scale as the corpus grows from thousands to hundreds of thousands of documents.
+
+This paper introduces a research-grade open-source framework for \textbf{Retrieval System Benchmarking \& Scaling Study}.
+Our contributions are:
+
+\begin{enumerate}
+    \item A modular architecture separating datasets, embedding generation, indexing, retrieval, fusion, evaluation, and experiment tracking.
+    \item Controlled scaling experiments across corpus sizes (1K--100K+) with automatic subsampling that preserves relevance judgments.
+    \item Joint measurement of IR quality metrics and systems metrics (P50/P95/P99 latency, QPS, memory, index build time).
+    \item Support for sparse (BM25), dense (multiple embedding models + FAISS Flat/IVF/HNSW), and hybrid (RRF, weighted, linear) retrieval.
+    \item Full reproducibility: configuration hashing, git SHA, hardware/software snapshots, and versioned artifacts.
+    \item A production-style FastAPI service exposing search and benchmark endpoints over the same core library.
+\end{enumerate}

@@ -1,0 +1,30 @@
+# Example parameter sweep configuration
+# Lists are expanded into a Cartesian product of concrete experiments.
+
+dataset: synthetic-scifact
+
+retriever:
+  - bm25
+  - dense
+  - hybrid
+
+# Dense-specific (ignored by bm25)
+embedder:
+  - mock-384
+
+index:
+  - numpy_flat
+
+fusion:
+  - rrf
+  - linear
+
+corpus_size:
+  - 50
+  - 100
+
+top_k:
+  - 10
+
+experiment:
+  seed: 42

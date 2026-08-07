@@ -1,0 +1,17 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{When hybrid helps.}
+Hybrid fusion is most beneficial when sparse and dense retrieve complementary relevant documents.
+RRF is robust because it depends only on ranks; score-based fusion requires careful normalization.
+
+\paragraph{Scaling behaviour.}
+As corpus size grows, exact dense search becomes expensive; approximate indexes introduce a recall--latency trade-off that must be measured, not assumed.
+BM25 index size and query latency grow more gently but quality depends on vocabulary overlap.
+
+\paragraph{Model choice.}
+Smaller models (MiniLM, BGE-small) offer lower embedding and memory cost with competitive quality on some domains; larger models may justify cost when semantic matching is critical.
+
+\paragraph{Evaluation methodology.}
+Reporting only top-line metrics at a single corpus size hides important operational trade-offs.
+We argue that IR papers proposing new retrievers should report latency percentiles and memory alongside quality, especially under scale.

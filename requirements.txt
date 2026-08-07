@@ -1,0 +1,31 @@
+# Dependencies for Streamlit Community Cloud
+# NOTE: Do NOT use -e . here as it doesn't work reliably in Streamlit Cloud
+# The app uses sys.path to load the local package instead
+
+# Core numerical/data processing
+numpy>=1.24
+pandas>=2.0
+
+# Configuration and validation
+pyyaml>=6.0
+pydantic>=2.0
+pydantic-settings>=2.0
+omegaconf>=2.3
+
+# Logging and utilities
+structlog>=24.0
+rich>=13.0
+tqdm>=4.66
+psutil>=5.9
+
+# CLI and web frameworks
+typer>=0.12
+streamlit>=1.35
+
+# Visualization and scientific computing
+matplotlib>=3.8
+seaborn>=0.13
+scipy>=1.11
+
+# Information retrieval and ranking
+scikit-learn>=1.0

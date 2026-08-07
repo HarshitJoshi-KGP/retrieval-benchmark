@@ -1,0 +1,4 @@
+name: scifact
+source: beir
+split: test
+# Subsampling is controlled by the experiment corpus_sizes list
