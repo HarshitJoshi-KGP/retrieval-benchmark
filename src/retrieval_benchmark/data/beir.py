@@ -35,27 +35,41 @@ def _load_jsonl(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def _parse_qrels_row(row: list[str]) -> tuple[str, str, int] | None:
+    """Parse one qrels row in either supported layout.
+
+    - BEIR (3 columns):  query-id, corpus-id, score
+    - TREC (4 columns):  query-id, iteration, doc-id, relevance
+    """
+    if len(row) == 3:
+        qid, did, rel = row
+    elif len(row) >= 4:
+        qid, _, did, rel = row[:4]
+    else:
+        return None
+    return qid, did, int(rel)
+
+
 def _load_qrels_tsv(path: Path) -> Qrels:
-    """Load TREC-style qrels (query_id, iteration, doc_id, relevance)."""
+    """Load qrels in BEIR 3-column or TREC 4-column format."""
     qrels: Qrels = {}
     with open(path, encoding="utf-8") as f:
         reader = csv.reader(f, delimiter="\t")
-        # Skip header if present
         first = next(reader, None)
         if first is None:
             return qrels
-        # Detect header
-        if first[0] in ("query-id", "qid", "query_id"):
-            pass  # header skipped
-        else:
-            # first row is data
-            qid, _, did, rel = first[0], first[1], first[2], first[3]
-            qrels.setdefault(qid, {})[did] = int(rel)
-        for row in reader:
-            if len(row) < 4:
+        rows = reader
+        if first[0] not in ("query-id", "qid", "query_id"):
+            # First row is data, not a header
+            rows = iter([first, *reader])
+        for row in rows:
+            parsed = _parse_qrels_row(row)
+            if parsed is None:
                 continue
-            qid, _, did, rel = row[0], row[1], row[2], row[3]
-            qrels.setdefault(qid, {})[did] = int(rel)
+            qid, did, rel = parsed
+            qrels.setdefault(qid, {})[did] = rel
+    if not qrels:
+        raise DatasetError(f"No qrels parsed from {path}; check the file format")
     return qrels
 
 
