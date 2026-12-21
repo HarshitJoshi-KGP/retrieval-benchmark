@@ -6,7 +6,7 @@
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-black)](https://docs.astral.sh/ruff/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Research-grade framework for comparing sparse, dense, and hybrid retrieval methods across increasing corpus sizes.**
+**Framework for comparing sparse, dense, and hybrid retrieval methods across increasing corpus sizes.**
 
 This is **not** another RAG chatbot. It is a rigorous benchmarking and scaling
 study platform designed for:
@@ -28,6 +28,7 @@ study platform designed for:
 - [Installation](#installation)
 - [Quick Start](#quick-start)
 - [Streamlit Dashboard](#streamlit-dashboard)
+- [Results: BEIR SciFact](#results-beir-scifact)
 - [Example Output](#example-output)
 - [API Usage](#api-usage)
 - [Project Structure](#project-structure)
@@ -198,6 +199,39 @@ free:
 3. Pick this repo/branch, and set **Main file path** to `app_streamlit.py`.
 4. Deploy. Streamlit Cloud installs from `requirements.txt` at the repo
    root automatically -- no extra configuration needed.
+
+## Results: BEIR SciFact
+
+Real-data run on the full SciFact test split (300 queries, 5,183 documents), using
+`all-MiniLM-L6-v2` embeddings, a FAISS Flat index and RRF (k = 60). Per-query
+nDCG@10 is compared with paired t-tests and Wilcoxon signed-rank tests; 95% CIs
+come from a 1,000-resample bootstrap. The BM25 and MiniLM scores match published
+BEIR/MTEB figures (~0.665 and ~0.645), which cross-checks the pipeline.
+
+Embedder `all-MiniLM-L6-v2`, index `faiss_flat`, RRF k=60, candidates=100. 95% CIs: percentile bootstrap, 1000 resamples.
+
+| Method | nDCG@10 [95% CI] | Recall@100 [95% CI] | Search ms/query |
+|---|---|---|---|
+| BM25 | 0.662 [0.618, 0.706] | 0.883 [0.847, 0.915] | 9.40 |
+| Dense (all-MiniLM-L6-v2) | 0.645 [0.598, 0.690] | 0.925 [0.895, 0.955] | 5.00 |
+| Hybrid (RRF) | 0.688 [0.642, 0.731] | 0.954 [0.930, 0.976] | 9.55 |
+
+| Comparison (nDCG@10) | Diff [95% CI] | Paired t p | Wilcoxon p | Better / worse / tied |
+|---|---|---|---|---|
+| Hybrid (RRF) vs BM25 | +0.025 [+0.005, +0.047] | 0.0154 | 0.00705 | 62 / 28 / 210 |
+| Hybrid (RRF) vs Dense (all-MiniLM-L6-v2) | +0.043 [+0.015, +0.070] | 0.00423 | 0.00186 | 87 / 37 / 176 |
+| Dense (all-MiniLM-L6-v2) vs BM25 | -0.017 [-0.057, +0.019] | 0.379 | 0.256 | 67 / 73 / 160 |
+
+Files: [`examples/scifact_report/`](examples/scifact_report/) (summary, per-query scores).
+Reproduce:
+
+```bash
+curl -O https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip
+unzip scifact.zip -d data/
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[dense,analysis]"
+python scripts/run_scifact_eval.py --data-dir data/scifact --embedder all-MiniLM-L6-v2 --output examples/scifact_report
+```
 
 ## Example Output
 
