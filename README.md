@@ -1,6 +1,7 @@
 # Retrieval Benchmark
 
 [![CI](https://github.com/HarshitJoshi-KGP/retrieval-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/HarshitJoshi-KGP/retrieval-benchmark/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/demo-Streamlit-ff4b4b.svg)](https://appapppy-kqkzmn9ykbbpssjr86qvxx.streamlit.app/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 Compares three ways to search a document collection: by words (BM25), by meaning (dense vectors), and by
