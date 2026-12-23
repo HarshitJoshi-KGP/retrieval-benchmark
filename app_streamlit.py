@@ -170,6 +170,12 @@ def main() -> None:
         return
 
     if not run_clicked and "records" not in st.session_state:
+        real_run = Path(__file__).resolve().parent / "examples" / "scifact_report" / "summary.md"
+        if real_run.exists():
+            st.subheader("Saved run on real data")
+            st.markdown(real_run.read_text(encoding="utf-8").replace("# SciFact results", "BEIR SciFact", 1))
+            st.subheader("Try the pipeline")
+            st.caption("Live runs here use a small synthetic corpus and random embeddings, so dense scores are meaningless.")
         st.info("Configure the run in the sidebar and click **Run benchmark**.")
         return
 

@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev,api,analysis,streamlit]" httpx httpx2
+      - run: pytest tests/unit -q
+      - name: Quick start still works
+        run: python scripts/run_benchmark.py --dataset synthetic-scifact --retrievers bm25 dense hybrid --corpus-sizes 50 --top-k 10 --output artifacts/reports/ci
